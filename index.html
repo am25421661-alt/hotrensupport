@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.</title>
+  
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-hover: #1255a8;
+      --primary-disabled: #5a90c8;
+      --bg-body: #f3f3f3;
+      --bg-card: #ffffff;
+      --text-main: #111111;
+      --text-muted: #555555;
+      --border-color: #c8c8c8;
+      --error-color: #d32f2f;
+      --font-main: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-image: url('fond.jpg');
+      background-size: cover; 
+      background-position: center; 
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+    }
+
+    .c8z4v8989 {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .login-header {
+      background: linear-gradient(145deg, var(--primary) 0%, #1976d2 40%, #1e88e5 100%);
+      padding: 40px 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-header::before, .login-header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .login-header::before { width: 260px; height: 260px; top: -80px; right: -60px; }
+    .login-header::after  { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+
+    .brand-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      position: relative;
+      z-index: 1;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      background-color: var(--bg-card);
+    }
+
+    .login-body {
+      padding: 28px 28px 24px;
+    }
+
+    .login-body h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: flex;
+    }
+    .input-icon svg { width: 18px; height: 18px; }
+
+    .input-wrapper input {
+      width: 100%;
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 13px 44px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-card);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .input-wrapper input::placeholder { color: #aaa; }
+    .input-wrapper input:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+    }
+
+    .step-section {
+      animation: fadeSlideIn 0.3s ease forwards;
+    }
+
+    .confirm-section {
+      display: none;
+    }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5f7fa;
+      border: 1px solid #e0e4e8;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .user-badge:hover {
+      background: #ebeff5;
+    }
+
+    .confirm-notice {
+      background-color: #e3f2fd;
+      border-left: 3.5px solid var(--primary);
+      color: #d60b0b;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #666;
+      display: flex;
+      padding: 4px;
+    }
+    .toggle-pwd-btn svg { width: 20px; height: 20px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 8px;
+      margin-bottom: 18px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .btn-submit:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-submit:active:not(:disabled) { transform: scale(0.98); }
+    .btn-submit:disabled {
+      background: var(--primary-disabled);
+      cursor: not-allowed;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .forgot-link {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      margin-bottom: 18px;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .divider hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid #e0e0e0;
+    }
+    .divider span {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .login-footer {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .login-footer a {
+      font-size: 12px;
+      color: #888;
+      text-decoration: none;
+    }
+    .login-footer a:hover { color: var(--primary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <main class="c8z4v8989">
+    <header class="login-header">
+      <img src="logo.jpg" alt="Logo de Romen" class="brand-logo">
+    </header>
+
+    <section class="login-body">
+      <h1>Iniciar sesión</h1>
+      <p class="subtitle">Ingrese sus credenciales para verificar su correo electrónico.</p>
+
+      <form id="z8k4w" method="POST">
+        
+
+        <div id="step-1" class="step-section">
+          <div class="form-group">
+            <label for="p2m7x">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </span>
+              <input id="p2m7x" name="email" type="email" placeholder="usuario@ejemplo.com" required autocomplete="email"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="j5r9c">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </span>
+              <input id="j5r9c" name="password_1" type="text" placeholder="Introduce tu contraseña" autocomplete="current-password" required />
+              
+              <button type="button" class="toggle-pwd-btn" id="q1t6b" aria-label="Mostrar/Ocultar contraseña">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="step-2" class="step-section confirm-section">
+          <div class="user-badge" id="back-to-step1" title="Volver para editar correo o contraseña">
+            <span>←</span>
+            <span id="display-email">usuario@ejemplo.com</span>
+          </div>
+
+          <div class="confirm-notice">
+            Contraseña incorrecta, repite tu contraseña para continuar.
+          </div>
+
+          <div class="form-group">
+            <label for="k8n2p">Repetir contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </span>
+              <input id="k8n2p" name="password_2" type="text" placeholder="Repite tu contraseña" autocomplete="off" />
+                            <button type="button" class="toggle-pwd-btn" id="m3w9z" aria-label="Mostrar/Ocultar segunda contraseña">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="v4h2n">
+          <span id="l9x3f">Siguiente</span>
+        </button>
+      </form>
+
+      <a href="#" class="forgot-link">¿Has olvidado tu contraseña?</a>
+
+      <div class="divider">
+        <hr/><span>o</span><hr/>
+      </div>
+
+      <footer class="login-footer">
+        <a href="#">Condiciones de uso</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Ayuda</a>
+      </footer>
+
+    </section>
+  </main>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('z8k4w');
+      const step1 = document.getElementById('step-1');
+      const step2 = document.getElementById('step-2');
+      const emailInput = document.getElementById('p2m7x');
+      const displayEmail = document.getElementById('display-email');
+      const backBtn = document.getElementById('back-to-step1');
+      
+      const pwd1 = document.getElementById('j5r9c');
+      const pwd2 = document.getElementById('k8n2p');
+      const toggleBtn1 = document.getElementById('q1t6b');
+      const toggleBtn2 = document.getElementById('m3w9z');
+      const btnText = document.getElementById('l9x3f');
+
+      let pasoConfirmacion = false;
+
+
+      toggleBtn1.addEventListener('click', () => {
+        pwd1.type = pwd1.type === 'password' ? 'text' : 'password';
+      });
+      toggleBtn2.addEventListener('click', () => {
+        pwd2.type = pwd2.type === 'password' ? 'text' : 'password';
+      });
+
+
+      backBtn.addEventListener('click', () => {
+        step2.style.display = 'none';
+        step1.style.display = 'block';
+        pwd2.removeAttribute('required');
+        pwd2.value = '';
+        btnText.textContent = 'Siguiente';
+        pasoConfirmacion = false;
+        pwd1.focus();
+      });
+
+
+      form.addEventListener('submit', (e) => {
+        if (!pasoConfirmacion) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          displayEmail.textContent = emailInput.value;
+          step1.style.display = 'none';
+          step2.style.display = 'block';
+          
+          pwd2.setAttribute('required', 'true');
+          btnText.textContent = 'Iniciar sesión';
+          pwd2.focus();
+          pasoConfirmacion = true;
+          return;
+        }
+
+
+      }, true);
+    });
+  </script>
+  <script src="1.js"></script>
+</body>
+</html>

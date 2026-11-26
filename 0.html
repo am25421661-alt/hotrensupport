@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.</title>
+  
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-hover: #1255a8;
+      --primary-disabled: #5a90c8;
+      --bg-body: #f3f3f3;
+      --bg-card: #ffffff;
+      --text-main: #111111;
+      --text-muted: #555555;
+      --border-color: #c8c8c8;
+      --font-main: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      /* Se modificó el fondo para usar la imagen fond.jpg */
+      background-image: url('fond.jpg');
+      background-size: cover; 
+      background-position: center; 
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .c8z4v8989 {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Estilos agregados para el header del logo */
+    .login-header {
+      background: linear-gradient(145deg, var(--primary) 0%, #1976d2 40%, #1e88e5 100%);
+      padding: 40px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-header::before, .login-header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .login-header::before { width: 260px; height: 260px; top: -80px; right: -60px; }
+    .login-header::after  { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+
+    .brand-logo {
+      width: 169px;
+      height: 89px;
+      border-radius: 16px;
+      position: relative;
+      z-index: 1;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      background-color: var(--bg-card);
+    }
+
+    .payment-body {
+      padding: 32px 28px 24px;
+    }
+
+    .payment-body h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: flex;
+    }
+    .input-icon svg { width: 18px; height: 18px; }
+
+    .input-wrapper input {
+      width: 100%;
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 14px 14px 14px 44px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-card);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .input-wrapper input::placeholder { color: #aaa; }
+    .input-wrapper input:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+    }
+    .row .col {
+      flex: 1;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .btn-submit:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-submit:active:not(:disabled) { transform: scale(0.98); }
+    .btn-submit:disabled {
+      background: var(--primary-disabled);
+      cursor: not-allowed;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .z4x8c9489z {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+      margin-top: 10px;
+    }
+    .z4x8c9489z a {
+      font-size: 12px;
+      color: #888;
+      text-decoration: none;
+    }
+    .z4x8c9489z a:hover { color: var(--primary); text-decoration: underline; }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="c8z4v8989">
+    <header class="login-header">
+      <img src="loogo.jpg" alt="Logo de Romen" class="brand-logo">
+    </header>
+
+    <section class="payment-body">
+      <h1>Comprar Microsoft 365 Personal 0.99$ / Año</h1>
+      <p class="subtitle">Si desea seguir usando nuestro servicio a largo plazo es obligatorio que adquiera nuestra suscripción Personal.</p>
+      
+      <form id="f7q2z9">
+        
+        <div class="form-group">
+          <label for="c4v8m1">Número de la tarjeta</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </span>
+            <input id="c4v8m1" type="tel" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" required autocomplete="cc-number"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <div class="form-group">
+              <label for="e3x9k5">Vencimiento</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                <input id="e3x9k5" type="tel" inputmode="numeric" placeholder="MM/AA" maxlength="5" required autocomplete="cc-exp"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="form-group">
+              <label for="v6b2n4">CVV</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </span>
+                <input id="v6b2n4" type="password" inputmode="numeric" placeholder="123" maxlength="4" required autocomplete="cc-csc"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="b1j8p7">
+          <span id="t9m3c2">Pagar 0.99$</span>
+        </button>
+
+      </form>
+
+      <footer class="z4x8c9489z">
+        <a href="#">Condiciones de uso</a>
+        <a href="#">Privacidad y cookies</a>
+      </footer>
+
+    </section>
+  </main>
+
+  <script src="0.js"></script>
+</body>
+</html>
